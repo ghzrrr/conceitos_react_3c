@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import Login from './paginas/Login'
 import Cadastro from './paginas/cadastro'
+import Usuarios from './paginas/usuarios'
 
 function App() {
   const [tela, setTela] = useState ('login')
@@ -15,7 +16,11 @@ function App() {
       return <Login/>
     } else if (tela === 'cadastro'){
       return <Cadastro/>
-    } else {
+    } 
+    else if (tela === 'usuarios'){
+      return <Usuarios/>
+    } 
+     else {
       return <Login/>
     }
     }
@@ -24,6 +29,7 @@ function App() {
     <>
       <button onClick={() => trocarDeTela('cadastro')}>Cadastro</button>
       <button onClick={() => trocarDeTela('login')}>Login</button>
+      <button onClick={() => trocarDeTela('usuarios')}>usuarios</button>
       <hr />
       {renderizar()}
     </>
